@@ -2,82 +2,367 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta content="IE=edge" http-equiv="X-UA-Compatible">
-  <meta content="width=device-width,initial-scale=1" name="viewport">
-  <meta content="The personal portfolio of Marwa Abubaker. Showcasing work across analytics, design, web builds, and digital architecture." name="description"> 
-  <meta name="google" content="notranslate" />
-  <meta content="Mashup templates have been developped by Orson.io team" name="author">
-
-  <!-- Disable tap highlight on IE -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="The personal portfolio of Marwa Abubaker. Showcasing work across analytics, design, web builds, and digital architecture.">
+  <meta name="google" content="notranslate">
+  <meta name="author" content="Mashup templates have been developped by Orson.io team">
   <meta name="msapplication-tap-highlight" content="no">
-  
-<link href="assets/05-moon_98595.ico" rel="icon">
-<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-icon-180x180.png" />
+  <link rel="icon" href="assets/05-moon_98595.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-icon-180x180.png">
+  <title>Marwa Abubaker | Portfolio</title>
+  <link rel="stylesheet" href="main.3f6952e4.css">
 
-  <title>Home</title>  
+  <style>
+    html { scroll-behavior: smooth; }
 
-<link href="main.3f6952e4.css" rel="stylesheet"></head>
+    /* Fixed Minimalist Menu Button & Dropdown */
+    .portfolio-menu {
+      position: fixed;
+      top: 25px;
+      left: 25px;
+      z-index: 1030;
+      font-family: inherit;
+    }
+
+    .portfolio-menu details {
+      position: relative;
+    }
+
+    .portfolio-menu summary {
+      list-style: none; /* Removes default triangle in Firefox */
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #000000;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Removes default triangle in Chrome/Safari */
+    .portfolio-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .portfolio-menu summary:hover,
+    .portfolio-menu details[open] summary {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    .portfolio-menu summary:focus-visible,
+    .portfolio-sidebar a:focus-visible {
+      outline: 2px solid #000000;
+      outline-offset: 2px;
+    }
+
+    .portfolio-sidebar {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      width: 210px;
+      background: #ffffff;
+      border: 1px solid #000000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      padding: 6px 0;
+    }
+
+    .portfolio-sidebar a {
+      display: block;
+      padding: 11px 18px;
+      color: #000000;
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background-color 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .portfolio-sidebar a:last-child {
+      border-bottom: none;
+    }
+
+    .portfolio-sidebar a:hover {
+      background: #f5f5f5;
+      padding-left: 22px;
+      text-decoration: none;
+    }
+
+    .portfolio-sidebar a.active {
+      font-weight: 700;
+      background: #fafafa;
+    }
+
+    .portfolio-main { margin: 0 10px; }
+    .portfolio-main .container { max-width: calc(100% - 30px); }
+    .portfolio-main > section:not(#home) { scroll-margin-top: 65px; }
+    .portfolio-main > .section-container { padding-top: 60px; }
+
+    .portfolio-main .hero-full-container,
+    .portfolio-main .hero-full-wrapper {
+      height: 100vh;
+      height: 100svh;
+    }
+
+    .portfolio-main .hero-full-wrapper { min-height: 100svh; }
+
+    @media (max-width: 767px) {
+      .portfolio-menu {
+        top: 18px;
+        left: 18px;
+      }
+      #works .card-container-lg { margin-top: -3em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
 
 <body class="minimal">
-<div id="site-border-left"></div>
-<div id="site-border-right"></div>
-<div id="site-border-top"></div>
-<div id="site-border-bottom"></div>
-<!-- Add your content of header -->
-<header>
-  <nav class="navbar  navbar-fixed-top navbar-inverse">
-    <div class="container">
-        <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse" aria-expanded="false">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-        </button>
+  <div id="site-border-left"></div>
+  <div id="site-border-right"></div>
+  <div id="site-border-top"></div>
+  <div id="site-border-bottom"></div>
 
-      <div class="collapse navbar-collapse" id="navbar-collapse">
-        <ul class="nav navbar-nav ">
-          <li><a href="./index.html" title="">01 : Home</a></li>
-          <li><a href="./works.html" title="">02 : Works</a></li>
-          <li><a href="./about.html" title="">03 : About me</a></li>
-          <li><a href="./contact.html" title="">04 : Contact</a></li>
-        </ul>
-
-
-      </div> 
-    </div>
+  <!-- Navigation Menu linking to respective pages -->
+  <nav class="portfolio-menu" aria-label="Portfolio navigation">
+    <details>
+      <summary>Menu</summary>
+      <div class="portfolio-sidebar">
+        <a href="./index.html" class="active">01 : Home</a>
+        <a href="./work.html">02 : Works</a>
+        <a href="./about.html">03 : About me</a>
+        <a href="./contact.html">04 : Contact</a>
+      </div>
+    </details>
   </nav>
-</header>
-<!-- Add your site or app content here -->
-  <div class="hero-full-container background-image-container white-text-container" style="background-image: url('assets/images/horse.JPG')">
-    <div class="container">
-      <div class="row">
-        <div class="col-xs-12">
-          <div class="hero-full-wrapper">
-            <div class="text-content">
-              <h1>Hallo,<br>
-                <span id="typed-strings">
-                  <span>I'm Marwa Abubaker</span>
-                  <span>Full-Stack Software Developer</span>
-                  <span>Python & Automation Engineer</span>
-                  <span>Data Developer & Technical Writer</span>
-                </span>
-                <span id="typed"></span>
-              </h1>
+
+  <main class="portfolio-main">
+    <section id="home" class="hero-full-container background-image-container white-text-container" style="background-image: url('assets/images/horse.JPG')">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="hero-full-wrapper">
+              <div class="text-content">
+                <h1>Hallo,<br>
+                  <span id="typed-strings">
+                    <span>I'm Marwa Abubaker</span>
+                    <span>Full-Stack Software Developer</span>
+                    <span>Python &amp; Automation Engineer</span>
+                    <span>Data Developer &amp; Technical Writer</span>
+                  </span>
+                  <span id="typed"></span>
+                </h1>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function (event) {
-     type();
-     movingBackgroundImage();
-  });
-</script>
+    <section id="works" class="section-container" aria-labelledby="works-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-8 col-sm-offset-2 section-container-spacer">
+            <div class="text-center">
+              <h2 id="works-title" class="h2">02 : Works</h2>
+              <h3>Crafting Solutions out of Code</h3>
+              <p>I believe that technical capability speaks loudest through live, operational systems. Below is a curated collection of the dashboards, data environments, and automated Python engines I have engineered to process raw information, automate interfaces, and document modern tech stacks.</p>
+            </div>
+          </div>
 
+          <div class="col-xs-12">
+            <div class="row">
+              <div class="col-sm-4">
+                <a href="./dashboard.html" class="black-image-project-hover">
+                  <img src="assets/images/handbook.jpg" alt="Operations and Analytics Console" class="img-responsive">
+                </a>
+                <div class="card-container card-container-lg">
+                  <h4>001/003</h4>
+                  <h3>Operations &amp; Analytics Console</h3>
+                  <p>An exploratory study in clean interface systems, tracking structural indices with functional minimalism.</p>
+                  <a href="./dashboard.html" class="btn btn-default">Discover</a>
+                </div>
+              </div>
 
-<script type="text/javascript" src="main.70a66962.js"></script></body>
+              <div class="col-sm-4">
+                <a href="./work.html" class="black-image-project-hover">
+                  <img src="assets/images/Python.jpg" alt="Python, Automation and Full-Stack Systems" class="img-responsive">
+                </a>
+                <div class="card-container card-container-lg">
+                  <h4>002/003</h4>
+                  <h3>Python, Automation &amp; Full-Stack Systems</h3>
+                  <p>Python-driven task automation, custom Flask APIs, and clean full-stack web systems.</p>
+                  <a href="./work.html" class="btn btn-default">Discover</a>
+                </div>
+              </div>
 
+              <div class="col-sm-4">
+                <a href="./handbook.html" class="black-image-project-hover">
+                  <img src="assets/images/dd.jpg" alt="The Handbook Collection" class="img-responsive">
+                </a>
+                <div class="card-container card-container-lg">
+                  <h4>003/003</h4>
+                  <h3>The Handbook Collection</h3>
+                  <p>A curated collection of functional digital handbooks and automated Python engines engineered to centralize modern tech stacks.</p>
+                  <a href="./handbook.html" class="btn btn-default">Discover</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-container" aria-labelledby="about-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="section-container-spacer text-center">
+              <h2 id="about-title" class="h2">03 : Behind the Code</h2>
+            </div>
+
+            <div class="row">
+              <div class="col-md-10 col-md-offset-1">
+                <div class="row">
+                  <div class="col-xs-12 col-md-6">
+                    <h3>Where the Work Begins</h3>
+                    <p>I came to code through business operations. At MetroRedx Power Solution, I worked with procurement records, reconciled discrepancies, and built dashboards for teams that needed to see what was changing. I began automating the steps we repeated every week. Those Python and Excel workflows cut processing errors by 35% and saved more than eight hours a week.</p>
+
+                    <h3>What I Build</h3>
+                    <p>I like following a project from the first raw file to the interface someone will use. AutoInsight AI grew out of that interest in making data preparation repeatable. With AURA, I wanted to make it easier to see which customers were at risk of leaving, so I built a dashboard around that question. My bilingual Technical Handbook is where I document what I learn along the way.</p>
+
+                    <h3>My Next Chapter</h3>
+                    <p>I’m based near Munich, learning German, and open to relocating within Germany. I’m looking for a team where I can work across Python development, automation, and data analytics, close enough to the people using the tools to understand what actually makes their work easier.</p>
+                  </div>
+
+                  <div class="col-xs-12 col-md-6">
+                    <img src="assets/images/profile.jpg" class="img-responsive" alt="Portrait of Marwa Abubaker">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-container" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <div class="section-container-spacer text-center">
+              <h2 id="contact-title" class="h2">04 : Contact me</h2>
+            </div>
+
+            <div class="row">
+              <div class="col-md-10 col-md-offset-1">
+                <form action="/submit_form" method="POST" class="reveal-content">
+                  <div class="row">
+                    <div class="col-md-7">
+                      <div class="form-group">
+                        <input name="email" type="email" class="form-control" id="email" placeholder="Email" aria-label="Email">
+                      </div>
+                      <div class="form-group">
+                        <input name="subject" type="text" class="form-control" id="subject" placeholder="Subject" aria-label="Subject">
+                      </div>
+                      <div class="form-group">
+                        <textarea name="message" class="form-control" rows="5" placeholder="Enter your message" aria-label="Enter your message"></textarea>
+                      </div>
+                      <button type="submit" class="btn btn-default btn-lg">Send</button>
+                    </div>
+
+                    <div class="col-md-5 address-container">
+                      <ul class="list-unstyled">
+                        <li>
+                          <span class="fa-icon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                          +49 1774259756
+                        </li>
+                        <li>
+                          <span class="fa-icon"><i class="fa fa-at" aria-hidden="true"></i></span>
+                          marwaabubaker26@gmail.com
+                        </li>
+                        <li>
+                          <span class="fa-icon"><i class="fa fa-map-marker" aria-hidden="true"></i></span>
+                          Germany
+                        </li>
+                      </ul>
+
+                      <h3>Follow me on social networks</h3>
+                      <a href="https://github.com/5marvv" aria-label="GitHub" class="fa-icon">
+                        <i class="fa fa-github" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.instagram.com/5marvv/" aria-label="Instagram" class="fa-icon">
+                        <i class="fa fa-instagram" aria-hidden="true"></i>
+                      </a>
+                      <a href="https://www.linkedin.com/in/marwa-abubaker" aria-label="LinkedIn" class="fa-icon">
+                        <i class="fa fa-linkedin" aria-hidden="true"></i>
+                      </a>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-container text-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-xs-12">
+            <p style="margin: 0;">
+              <a href="assets/CV_5marvv.pdf" target="_blank" rel="noopener noreferrer" style="color: #000; font-size: 0.85em; letter-spacing: 1px; text-decoration: none; font-weight: 600;">
+                DOWNLOAD CV
+              </a>
+              <span style="color: #333; margin: 0 4px; font-size: 0.8em;">—</span>
+              <span style="color: #333; font-size: 0.8em; letter-spacing: 0.8px;">MARWA ABUBAKER</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="main.70a66962.js"></script>
+  <script>
+    const portfolioMenu = document.querySelector('.portfolio-menu details');
+    const menuToggle = portfolioMenu.querySelector('summary');
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (event) => {
+      if (portfolioMenu.open && !portfolioMenu.contains(event.target)) {
+        portfolioMenu.open = false;
+      }
+    });
+
+    // Close menu on Escape key
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && portfolioMenu.open) {
+        portfolioMenu.open = false;
+        menuToggle.focus();
+      }
+    });
+
+    if (typeof type === 'function') type();
+
+    if (typeof movingBackgroundImage === 'function' &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      movingBackgroundImage();
+    }
+  </script>
+</body>
 </html>
